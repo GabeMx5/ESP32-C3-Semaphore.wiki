@@ -47,13 +47,12 @@ Commands use the HA JSON light schema (`state`, `color`, `brightness`).
 
 ### Sensors
 
-Updated automatically every 30 minutes when weather data is available:
-
-| Entity | Unit | Device class |
-|---|---|---|
-| Temperature | °C | `temperature` |
-| Humidity | % | `humidity` |
-| Condition | text | — |
+| Entity | Unit | Device class | Update interval |
+|---|---|---|---|
+| Temperature | °C | `temperature` | Every 30 minutes (weather fetch) |
+| Humidity | % | `humidity` | Every 30 minutes (weather fetch) |
+| Condition | text | — | Every 30 minutes (weather fetch) |
+| RSSI | dBm | `signal_strength` | Every 60 seconds |
 
 ---
 
@@ -68,6 +67,7 @@ Updated automatically every 30 minutes when weather data is available:
 | `{prefix}/status/weather/temperature` | Publish | Temperature in °C (retained) |
 | `{prefix}/status/weather/humidity` | Publish | Humidity in % (retained) |
 | `{prefix}/status/weather/condition` | Publish | Condition string (retained) |
+| `{prefix}/status/rssi` | Publish | WiFi signal strength in dBm (retained) |
 
 ---
 
