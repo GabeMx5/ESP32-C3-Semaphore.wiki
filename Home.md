@@ -10,6 +10,7 @@ A smart RGB traffic light based on the **Seeed XIAO ESP32-C3**, controllable via
 - [[MQTT and Home Assistant]] — Integration and auto-discovery
 - [[OTA Update]] — Wireless firmware updates
 - [[Wiring]] — Hardware connections
+- [[HTTP API]] — HTTP endpoints and WebSocket protocol
 
 ## Quick Start
 
