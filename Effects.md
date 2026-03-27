@@ -71,3 +71,19 @@ Sets each LED to a color based on real-time weather data from [Open-Meteo](https
 | Bottom (LED 0) | Humidity | Yellow = 0% → Green = 50% → Blue = 100% |
 
 > Requires a location to be configured in the INFO tab. The button is disabled until weather data is available.
+
+---
+
+## Air Quality Color
+
+Sets each LED to a color based on real-time air quality data from [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api):
+
+| LED | Data | Color scale |
+|---|---|---|
+| Top (LED 2) | PM2.5 (µg/m³) | Green &lt;12 · Yellow &lt;35 · Orange &lt;55 · Red &lt;110 · Purple ≥110 |
+| Middle (LED 1) | PM10 (µg/m³) | Green &lt;20 · Yellow &lt;40 · Orange &lt;140 · Red &lt;280 · Purple ≥280 |
+| Bottom (LED 0) | NO₂ (µg/m³) | Green &lt;40 · Yellow &lt;100 · Orange &lt;200 · Red &lt;400 · Purple ≥400 |
+
+The color scale follows standard AQI thresholds: green = good, yellow = moderate, orange = unhealthy for sensitive groups, red = unhealthy, purple = very unhealthy.
+
+> Requires a location to be configured in the INFO tab. The button is disabled until air quality data is available. Data is updated every 30 minutes.

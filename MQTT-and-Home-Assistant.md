@@ -44,6 +44,7 @@ Commands use the HA JSON light schema (`state`, `color`, `brightness`).
 |---|---|
 | Random Yes/No | Trigger the yes/no animation |
 | Weather Color | Activate the weather color effect |
+| Air Quality Color | Activate the air quality color effect |
 
 ### Sensors
 
@@ -52,6 +53,10 @@ Commands use the HA JSON light schema (`state`, `color`, `brightness`).
 | Temperature | °C | `temperature` | Every 30 minutes (weather fetch) |
 | Humidity | % | `humidity` | Every 30 minutes (weather fetch) |
 | Condition | text | — | Every 30 minutes (weather fetch) |
+| PM2.5 | µg/m³ | — | Every 30 minutes (air quality fetch) |
+| PM10 | µg/m³ | — | Every 30 minutes (air quality fetch) |
+| NO₂ | µg/m³ | — | Every 30 minutes (air quality fetch) |
+| Ozone | µg/m³ | — | Every 30 minutes (air quality fetch) |
 | RSSI | dBm | `signal_strength` | Every 60 seconds |
 
 ---
@@ -67,6 +72,10 @@ Commands use the HA JSON light schema (`state`, `color`, `brightness`).
 | `{prefix}/status/weather/temperature` | Publish | Temperature in °C (retained) |
 | `{prefix}/status/weather/humidity` | Publish | Humidity in % (retained) |
 | `{prefix}/status/weather/condition` | Publish | Condition string (retained) |
+| `{prefix}/status/airquality/pm2_5` | Publish | PM2.5 in µg/m³ (retained) |
+| `{prefix}/status/airquality/pm10` | Publish | PM10 in µg/m³ (retained) |
+| `{prefix}/status/airquality/no2` | Publish | NO₂ in µg/m³ (retained) |
+| `{prefix}/status/airquality/ozone` | Publish | Ozone in µg/m³ (retained) |
 | `{prefix}/status/rssi` | Publish | WiFi signal strength in dBm (retained) |
 
 ---
@@ -82,6 +91,7 @@ The command topic accepts the same JSON protocol as WebSocket. Examples:
 { "type": "setRainbow", "rainbow": true }
 { "type": "randomYesNo" }
 { "type": "weatherColor" }
+{ "type": "airQualityColor" }
 { "type": "all_off" }
 ```
 
