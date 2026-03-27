@@ -11,6 +11,7 @@ A smart RGB traffic light based on the **Seeed XIAO ESP32-C3**, controllable via
 - [[OTA Update]] — Wireless firmware updates
 - [[Wiring]] — Hardware connections
 - [[HTTP API]] — HTTP endpoints and WebSocket protocol
+- [[Serial Console]] — Interactive serial command interface
 
 ## Quick Start
 
