@@ -80,6 +80,16 @@ When a location is configured, weather data is displayed with colored indicators
 
 Tap the map icon to open an interactive map and set the device location. Weather data is fetched every 30 minutes from [Open-Meteo](https://open-meteo.com/).
 
+### Air Quality
+
+When a location is configured, air quality data is displayed with AQI-colored dots (green / yellow / orange / red / purple):
+
+- **PM2.5** — value in µg/m³
+- **PM10** — value in µg/m³
+- **NO₂** — value in µg/m³
+
+Data is fetched every 30 minutes from the [Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api).
+
 ### Backup & Restore
 
 - **Backup** — downloads `semaphore-backup.json` containing `config.json`, `wifi.json` and `mqtt.json`

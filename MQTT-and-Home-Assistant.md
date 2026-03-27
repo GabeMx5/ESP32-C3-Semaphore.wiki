@@ -56,7 +56,6 @@ Commands use the HA JSON light schema (`state`, `color`, `brightness`).
 | PM2.5 | µg/m³ | — | Every 30 minutes (air quality fetch) |
 | PM10 | µg/m³ | — | Every 30 minutes (air quality fetch) |
 | NO₂ | µg/m³ | — | Every 30 minutes (air quality fetch) |
-| Ozone | µg/m³ | — | Every 30 minutes (air quality fetch) |
 | RSSI | dBm | `signal_strength` | Every 60 seconds |
 
 ---
@@ -75,7 +74,6 @@ Commands use the HA JSON light schema (`state`, `color`, `brightness`).
 | `{prefix}/status/airquality/pm2_5` | Publish | PM2.5 in µg/m³ (retained) |
 | `{prefix}/status/airquality/pm10` | Publish | PM10 in µg/m³ (retained) |
 | `{prefix}/status/airquality/no2` | Publish | NO₂ in µg/m³ (retained) |
-| `{prefix}/status/airquality/ozone` | Publish | Ozone in µg/m³ (retained) |
 | `{prefix}/status/rssi` | Publish | WiFi signal strength in dBm (retained) |
 
 ---
