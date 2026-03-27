@@ -18,44 +18,54 @@ Once connected, press Enter to get a prompt. Type `help` to list all available c
 
 ---
 
+## Console Format
+
+The console follows Tasmota conventions:
+
+- Characters are **echoed** as you type them
+- **Backspace** (DEL or `\b`) deletes the last character
+- Each submitted command is prefixed with `CMD:` before being processed
+- Each response line is prefixed with `RST:`
+- A `>` prompt is printed after every command
+
+```
+> status
+CMD: status
+RST: Version  : 0.7.9
+RST: IP       : 192.168.1.42
+RST: SSID     : MyNetwork
+RST: RSSI     : -58 dBm
+RST: Hostname : semaphore.local
+RST: Heap     : 187432 bytes
+RST: Uptime   : 3724 s
+>
+```
+
+---
+
 ## Commands
 
 ### `help`
 
 Prints a list of all available commands with a short description.
 
-```
-> help
-Available commands:
-  help                   List all commands
-  status                 Device overview
-  version                Firmware version
-  ip                     Current IP address
-  ssid                   Get current WiFi SSID
-  ssid <value>           Set WiFi SSID (saved, requires reboot)
-  password <value>       Set WiFi password (saved, requires reboot)
-  hostname <value>       Set mDNS hostname (saved, requires reboot)
-  rssi                   WiFi signal strength in dBm
-  heap                   Free heap memory
-  uptime                 Seconds since boot
-  reboot                 Restart the device
-```
-
 ---
 
 ### `status`
 
-Prints a full device overview in a single command: IP address, SSID, signal strength, mDNS hostname, free heap, uptime, and firmware version.
+Prints a full device overview: firmware version, IP address, SSID, signal strength, mDNS hostname, free heap, and uptime.
 
 ```
 > status
-IP:       192.168.1.42
-SSID:     MyNetwork
-RSSI:     -58 dBm
-Hostname: semaphore.local
-Heap:     187432 bytes
-Uptime:   3724 s
-Version:  1.5.0
+CMD: status
+RST: Version  : 0.7.9
+RST: IP       : 192.168.1.42
+RST: SSID     : MyNetwork
+RST: RSSI     : -58 dBm
+RST: Hostname : semaphore.local
+RST: Heap     : 187432 bytes
+RST: Uptime   : 3724 s
+>
 ```
 
 ---
@@ -66,18 +76,22 @@ Prints the firmware version string.
 
 ```
 > version
-1.5.0
+CMD: version
+RST: 0.7.9
+>
 ```
 
 ---
 
 ### `ip`
 
-Prints the current IP address assigned by DHCP (or the configured static IP).
+Prints the current IP address (DHCP-assigned or static).
 
 ```
 > ip
-192.168.1.42
+CMD: ip
+RST: 192.168.1.42
+>
 ```
 
 ---
@@ -88,58 +102,155 @@ Without arguments, prints the currently configured WiFi SSID.
 
 ```
 > ssid
-MyNetwork
+CMD: ssid
+RST: MyNetwork
+>
 ```
 
-With an argument, sets a new SSID. The value is saved to `wifi.json` immediately; a reboot is required for the change to take effect.
+With an argument, sets a new SSID. Saved immediately; reboot required.
 
 ```
 > ssid MyOtherNetwork
-SSID set to: MyOtherNetwork (reboot required)
+CMD: ssid MyOtherNetwork
+RST: SSID saved. Reboot to apply.
+>
 ```
 
 ---
 
 ### `password <value>`
 
-Sets the WiFi password. The value is saved to `wifi.json` immediately; a reboot is required for the change to take effect. The password is not echoed back for security.
+Sets the WiFi password. Saved immediately; reboot required.
 
 ```
 > password mysecretpass
-Password updated (reboot required)
+CMD: password mysecretpass
+RST: Password saved. Reboot to apply.
+>
 ```
 
 ---
 
-### `hostname <value>`
+### `hostname`
 
-Sets the mDNS hostname. The device will be reachable at `http://<hostname>.local` after reboot. The value is saved to `wifi.json`.
+Without arguments, prints the current mDNS hostname.
+
+```
+> hostname
+CMD: hostname
+semaphore.local
+>
+```
+
+With an argument, sets the mDNS hostname. Saved to `wifi.json`; reboot required.
 
 ```
 > hostname trafficlight
-Hostname set to: trafficlight (reboot required)
+CMD: hostname trafficlight
+RST: Hostname saved. Reboot to apply.
+>
+```
+
+---
+
+### `dhcp`
+
+Without arguments, shows whether DHCP is currently enabled.
+
+```
+> dhcp
+CMD: dhcp
+RST: on
+>
+```
+
+With `on` or `off`, enables or disables DHCP. Saved immediately; reboot required.
+
+```
+> dhcp off
+CMD: dhcp off
+RST: DHCP disabled. Reboot to apply.
+>
+```
+
+---
+
+### `staticip <value>`
+
+Sets the static IP address. Only used when DHCP is disabled. Saved immediately; reboot required.
+
+```
+> staticip 192.168.1.100
+CMD: staticip 192.168.1.100
+RST: Static IP saved. Reboot to apply.
+>
+```
+
+Without arguments, shows the currently configured static IP.
+
+---
+
+### `subnet <value>`
+
+Sets the subnet mask. Without arguments, shows the current value.
+
+```
+> subnet 255.255.255.0
+CMD: subnet 255.255.255.0
+RST: Subnet saved. Reboot to apply.
+>
+```
+
+---
+
+### `gateway <value>`
+
+Sets the default gateway. Without arguments, shows the current value.
+
+```
+> gateway 192.168.1.1
+CMD: gateway 192.168.1.1
+RST: Gateway saved. Reboot to apply.
+>
+```
+
+---
+
+### `dns <value>`
+
+Sets the DNS server. Without arguments, shows the current value.
+
+```
+> dns 8.8.8.8
+CMD: dns 8.8.8.8
+RST: DNS saved. Reboot to apply.
+>
 ```
 
 ---
 
 ### `rssi`
 
-Prints the current WiFi signal strength in dBm. A value closer to 0 means a stronger signal (e.g. -40 dBm is excellent, -80 dBm is weak).
+Prints the current WiFi signal strength in dBm. Closer to 0 = stronger signal.
 
 ```
 > rssi
--58 dBm
+CMD: rssi
+RST: -58 dBm
+>
 ```
 
 ---
 
 ### `heap`
 
-Prints the amount of free heap memory in bytes. Useful for detecting memory leaks or checking headroom under load.
+Prints the amount of free heap memory in bytes.
 
 ```
 > heap
-187432 bytes
+CMD: heap
+RST: 187432 bytes
+>
 ```
 
 ---
@@ -150,24 +261,141 @@ Prints the number of seconds elapsed since the last boot.
 
 ```
 > uptime
-3724 s
+CMD: uptime
+RST: 3724 s
+>
 ```
 
 ---
 
 ### `reboot`
 
-Restarts the device immediately. Configuration changes that require a reboot (SSID, password, hostname) are applied after this command.
+Restarts the device immediately. Configuration changes that require a reboot are applied after this command.
 
 ```
 > reboot
-Rebooting...
+CMD: reboot
+RST: Rebooting...
+>
+```
+
+---
+
+## MQTT Commands
+
+### `mqtt`
+
+Without arguments, shows the full MQTT configuration and connection status.
+
+```
+> mqtt
+CMD: mqtt
+RST: Enabled  : yes
+RST: Connected : yes
+RST: Broker    : 192.168.1.10
+RST: Port      : 1883
+RST: Username  : mqttuser
+RST: Client ID : semaphore
+RST: Topic     : semaphore
+>
+```
+
+---
+
+### `mqtt broker <value>`
+
+Sets the MQTT broker hostname or IP address. Saved and applied immediately.
+
+```
+> mqtt broker 192.168.1.10
+CMD: mqtt broker 192.168.1.10
+RST: Broker saved.
+>
+```
+
+---
+
+### `mqtt port <value>`
+
+Sets the MQTT port (default: 1883). Saved and applied immediately.
+
+```
+> mqtt port 1883
+CMD: mqtt port 1883
+RST: Port saved.
+>
+```
+
+---
+
+### `mqtt user <value>`
+
+Sets the MQTT username. Saved and applied immediately.
+
+```
+> mqtt user mqttuser
+CMD: mqtt user mqttuser
+RST: Username saved.
+>
+```
+
+---
+
+### `mqtt pass <value>`
+
+Sets the MQTT password. Saved and applied immediately.
+
+```
+> mqtt pass mqttpass
+CMD: mqtt pass mqttpass
+RST: Password saved.
+>
+```
+
+---
+
+### `mqtt clientid <value>`
+
+Sets the MQTT client ID. Saved and applied immediately.
+
+```
+> mqtt clientid semaphore
+CMD: mqtt clientid semaphore
+RST: Client ID saved.
+>
+```
+
+---
+
+### `mqtt topic <value>`
+
+Sets the MQTT topic prefix used for all publish/subscribe topics. Saved and applied immediately.
+
+```
+> mqtt topic semaphore
+CMD: mqtt topic semaphore
+RST: Topic prefix saved.
+>
+```
+
+---
+
+### `mqtt enable` / `mqtt disable`
+
+Enables or disables MQTT without changing any other settings. Saved and applied immediately.
+
+```
+> mqtt enable
+CMD: mqtt enable
+RST: MQTT enabled.
+>
 ```
 
 ---
 
 ## Notes
 
-- All configuration changes made via serial (`ssid`, `password`, `hostname`) are written to flash immediately but take effect only after a reboot.
+- All WiFi configuration changes (`ssid`, `password`, `hostname`, `dhcp`, `staticip`, `subnet`, `gateway`, `dns`) are written to flash immediately but take effect only after a reboot.
+- MQTT changes (`mqtt broker`, `mqtt port`, etc.) are saved and applied immediately without a reboot.
 - The serial console coexists with the Improv Wi-Fi Serial wizard used during first-boot setup; Improv takes priority immediately after flashing.
 - The source code for the serial console is in `src/serialConsole.h`.
