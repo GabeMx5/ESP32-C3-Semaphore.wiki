@@ -8,9 +8,17 @@ The device supports two OTA methods.
 
 The **INFO tab** shows the current firmware version and a button to check for updates.
 
+### Automatic check on connection
+
+Every time a browser connects to the device, the web interface automatically queries the GitHub Releases API. If a newer version is available, the update confirmation dialog appears immediately without any user action.
+
+### Manual check
+
+Click the **update** button in the INFO tab to check for updates on demand. If a newer version is found, the confirmation dialog appears. If the firmware is already up to date, a toast notification confirms it.
+
 ### Flow
 
-1. Click the **update** button — the device checks the latest release on GitHub
+1. Update check runs automatically on connection (or manually via the update button)
 2. If a newer version is available, a confirmation dialog appears
 3. After confirming, the update runs automatically:
 
