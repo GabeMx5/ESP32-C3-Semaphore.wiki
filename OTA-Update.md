@@ -36,6 +36,25 @@ Click the **update** button in the INFO tab to check for updates on demand. If a
 
 ---
 
+## Automatic Rollback
+
+The firmware uses the ESP32 OTA rollback mechanism to protect against bad updates.
+
+### How it works
+
+1. After a successful OTA flash, the bootloader marks the new firmware as **pending verification**
+2. The new firmware boots and runs `setup()`
+3. At the end of `setup()`, the firmware calls `esp_ota_mark_app_valid_cancel_rollback()` to confirm it is working correctly
+4. If the firmware crashes, panics, or is killed by the watchdog **before** reaching that call, the next boot automatically reverts to the previous firmware
+
+### Requirements
+
+The rollback feature requires the bootloader to be compiled with `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y` (set in `sdkconfig.defaults`). This is included in all releases from v0.7.17 onward.
+
+> **Note:** existing devices need a one-time USB flash to receive the new bootloader. After that, all subsequent OTA updates are protected by automatic rollback.
+
+---
+
 ## OTA via PlatformIO (ArduinoOTA)
 
 For development, enable OTA upload in `platformio.ini`:
