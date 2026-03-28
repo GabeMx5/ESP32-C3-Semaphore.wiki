@@ -8,6 +8,7 @@ A smart RGB traffic light based on the **Seeed XIAO ESP32-C3**, controllable via
 - [[Web Interface]] — Browser-based control panel
 - [[Effects]] — LED effects and games
 - [[MQTT and Home Assistant]] — Integration and auto-discovery
+- [[Alexa]] — Local-network voice control via Hue Bridge emulation
 - [[OTA Update]] — Wireless firmware updates
 - [[Wiring]] — Hardware connections
 - [[HTTP API]] — HTTP endpoints and WebSocket protocol
