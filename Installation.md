@@ -18,11 +18,23 @@ Flash the firmware directly from the browser — no tools required.
 After flashing, the device enters the **Improv Wi-Fi wizard** automatically:
 
 1. The installer shows a Wi-Fi configuration dialog
-2. Enter your SSID and password
+2. Enter your SSID and password within **1 minute**
 3. The device connects, saves the credentials and reboots
 4. Open `http://semaphore.local` in your browser
 
 > The Improv wizard only runs on first boot when no Wi-Fi credentials are saved. On subsequent reboots the device connects automatically.
+
+#### Improv timeout — Access Point fallback
+
+If no credentials are entered within **60 seconds**, the wizard times out and the device automatically reboots into **Access Point mode**:
+
+| Parameter | Value |
+|---|---|
+| SSID | `Semaphore` |
+| IP | `192.168.4.1` |
+| Timeout | 3 minutes, then auto-restart |
+
+Connect to the `Semaphore` network and open `http://192.168.4.1` to configure Wi-Fi from the **WIFI tab** of the web interface. Once credentials are saved the device reboots and connects normally.
 
 ---
 
