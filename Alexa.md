@@ -6,7 +6,7 @@ The device emulates a **Philips Hue Bridge** on the local network, allowing Alex
 
 ## How It Works
 
-The firmware uses the [Espalexa](https://github.com/Aircoookie/Espalexa) library to respond to UPnP/SSDP discovery requests on the local network, presenting itself as a Hue Bridge with three "extended color" light bulbs — one per LED.
+The firmware implements a custom Hue Bridge emulation (no external library). It responds to UPnP/SSDP discovery requests on the local network, presenting itself as a Hue bridge with three "extended color" light bulbs — one per LED.
 
 Alexa communicates directly with the device over HTTP on the local network. No internet connection is involved after initial discovery.
 
@@ -23,6 +23,8 @@ Alexa communicates directly with the device over HTTP on the local network. No i
 | Semaphore top | LED 2 (top) |
 | Semaphore middle | LED 1 (middle) |
 | Semaphore bottom | LED 0 (bottom) |
+
+> **Note:** If you previously discovered the device with an older firmware version, delete the existing Semaphore devices from the Alexa app before running a new discovery.
 
 ---
 
