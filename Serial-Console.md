@@ -397,5 +397,5 @@ RST: MQTT enabled.
 
 - All WiFi configuration changes (`ssid`, `password`, `hostname`, `dhcp`, `staticip`, `subnet`, `gateway`, `dns`) are written to flash immediately but take effect only after a reboot.
 - MQTT changes (`mqtt broker`, `mqtt port`, etc.) are saved and applied immediately without a reboot.
-- The serial console coexists with the Improv Wi-Fi Serial wizard used during first-boot setup; Improv takes priority immediately after flashing.
+- During first-boot Improv Wi-Fi setup, the serial console runs concurrently. Bytes starting with `0x49` (`I`, the Improv magic header) are routed to the Improv handler; all other input is handled normally by the console.
 - The source code for the serial console is in `src/serialConsole.h`.
