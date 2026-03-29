@@ -1,6 +1,6 @@
 # Serial Console
 
-The firmware exposes an interactive command interface over the USB serial port. It is useful for diagnostics and configuration without needing access to the web interface.
+The firmware exposes an interactive command interface over the USB serial port. The same commands are also available in the **CON tab** of the [[Web Interface]], without needing a USB connection.
 
 ## Connecting
 

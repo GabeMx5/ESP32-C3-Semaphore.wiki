@@ -102,3 +102,16 @@ The **Update** button checks GitHub for a newer release. If available, it flashe
 ### Make changes persistent
 
 When disabled, LED and effect changes are not written to flash — useful for temporary configurations that should not survive a reboot.
+
+---
+
+## CON Tab
+
+A browser-based serial console, similar to Tasmota's web console.
+
+- **Output area** — mirrors the full USB serial output in real time (WiFi events, WebSocket connections, OTA progress, MQTT, command responses — everything), streamed via WebSocket
+- **Input field** — type any command supported by the [[Serial Console]] and press **Send** or **Enter**
+- **Command history** — use the Up/Down arrow keys to navigate previously sent commands
+- Commands you send are shown in blue; device output is shown in green
+
+All commands available over USB serial are equally available here. The web console is especially useful when the device is mounted and USB access is inconvenient.
