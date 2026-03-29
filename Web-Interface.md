@@ -111,7 +111,7 @@ A browser-based serial console, similar to Tasmota's web console.
 
 - **Output area** — mirrors the full USB serial output in real time (WiFi events, WebSocket connections, OTA progress, MQTT, command responses — everything), streamed via WebSocket
 - **Input field** — type any command supported by the [[Serial Console]] and press **Send** or **Enter**
-- **Command history** — use the Up/Down arrow keys to navigate previously sent commands
+- **Command history** — use the Up/Down arrow keys to navigate previously sent commands; history is persisted in IndexedDB and survives page reloads
 - Commands you send are shown in blue; device output is shown in green
 
 All commands available over USB serial are equally available here. The web console is especially useful when the device is mounted and USB access is inconvenient.
