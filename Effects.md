@@ -2,6 +2,8 @@
 
 All effects are mutually exclusive — enabling one automatically disables all others.
 
+> **BambuLab mode** is also an effect and overrides all others when active. See [[BambuLab]] for details.
+
 ---
 
 ## Cycle

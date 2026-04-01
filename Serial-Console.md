@@ -393,6 +393,77 @@ RST: MQTT enabled.
 
 ---
 
+## BambuLab Commands
+
+### `bambu`
+
+Without arguments, shows the BambuLab configuration and current connection/printer status.
+
+```
+> bambu
+CMD: bambu
+RST: Enabled   : yes
+RST: Connected : yes
+RST: State     : running
+RST: IP        : 192.168.1.156
+RST: Serial    : 22E8BJ582801444
+>
+```
+
+---
+
+### `bambu ip <value>`
+
+Sets the printer IP address. Saved and applied immediately.
+
+```
+> bambu ip 192.168.1.156
+CMD: bambu ip 192.168.1.156
+RST: Printer IP saved.
+>
+```
+
+---
+
+### `bambu serial <value>`
+
+Sets the printer serial number.
+
+```
+> bambu serial 22E8BJ582801444
+CMD: bambu serial 22E8BJ582801444
+RST: Serial number saved.
+>
+```
+
+---
+
+### `bambu code <value>`
+
+Sets the LAN access code (8 characters, visible in the printer's Network settings).
+
+```
+> bambu code 673aa3d7
+CMD: bambu code 673aa3d7
+RST: Access code saved.
+>
+```
+
+---
+
+### `bambu enable` / `bambu disable`
+
+Enables or disables the BambuLab integration without changing credentials.
+
+```
+> bambu enable
+CMD: bambu enable
+RST: BambuLab enabled.
+>
+```
+
+---
+
 ## Notes
 
 - All WiFi configuration changes (`ssid`, `password`, `hostname`, `dhcp`, `staticip`, `subnet`, `gateway`, `dns`) are written to flash immediately but take effect only after a reboot.

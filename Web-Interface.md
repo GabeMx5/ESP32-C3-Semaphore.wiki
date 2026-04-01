@@ -64,6 +64,10 @@ Configure the MQTT broker connection:
 
 Real-time connection status indicator. See [[MQTT and Home Assistant]] for details.
 
+### BambuLab section
+
+The bottom of the MQTT tab also contains the BambuLab printer configuration (IP, serial number, access code, enable toggle) and a real-time status indicator. See [[BambuLab]] for full details.
+
 ---
 
 ## INFO Tab
@@ -92,7 +96,7 @@ Data is fetched every 30 minutes from the [Open-Meteo Air Quality API](https://o
 
 ### Backup & Restore
 
-- **Backup** — downloads `semaphore-backup.json` containing `config.json`, `wifi.json` and `mqtt.json`
+- **Backup** — downloads `semaphore-backup.json` containing `config.json`, `wifi.json`, `mqtt.json`, `timers.json` and `bambu.json`
 - **Restore** — uploads a backup file and reboots the device
 
 ### Firmware Update

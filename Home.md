@@ -13,6 +13,7 @@ A smart RGB traffic light based on the **Seeed XIAO ESP32-C3**, controllable via
 - [[Wiring]] — Hardware connections
 - [[HTTP API]] — HTTP endpoints and WebSocket protocol
 - [[Serial Console]] — Interactive serial command interface
+- [[BambuLab]] — BambuLab printer integration and printer mode
 
 ## Quick Start
 
