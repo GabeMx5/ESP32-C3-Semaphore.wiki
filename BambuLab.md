@@ -79,6 +79,8 @@ As soon as the printer enters a new state (e.g. a new print starts), the LEDs co
 
 The mode toggle and idle timeout are persisted in `config.json` together with the other effect settings.
 
+> The idle timer runs independently of Printer mode — the INFO tab always shows how long the printer has been idle, even when Printer mode is OFF.
+
 ---
 
 ## Timers

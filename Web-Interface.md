@@ -72,7 +72,12 @@ The bottom of the MQTT tab also contains the BambuLab printer configuration (IP,
 
 ## INFO Tab
 
-System diagnostics: IP, SSID, RSSI, free heap, uptime, MQTT status, MAC address, CPU frequency, chip model, Wi-Fi channel. When BambuLab mode is active and the printer is idle or finished, a **Bambu idle** row shows how long the printer has been in that state (same format as Uptime).
+System diagnostics: IP, SSID, RSSI, free heap, uptime, MQTT status, MAC address, CPU frequency, chip model, Wi-Fi channel.
+
+When BambuLab is configured, two additional rows appear:
+
+- **BambuLab** — `Connected` (green) or `Disconnected` (red), always visible
+- **Bambu idle** — time spent in Idle or Finished state (same format as Uptime); visible whenever the printer is connected, regardless of whether Printer mode is enabled
 
 ### Weather
 
