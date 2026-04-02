@@ -81,6 +81,19 @@ The mode toggle and idle timeout are persisted in `config.json` together with th
 
 ---
 
+## Timers
+
+BambuLab mode can be scheduled via the **TIMER tab**:
+
+| Action | Description |
+|---|---|
+| `Printer Mode ON` | Enables BambuLab mode at the scheduled time |
+| `Printer Mode OFF` | Disables BambuLab mode at the scheduled time |
+
+`Printer Mode ON` with a **duration** automatically turns the mode off when the duration expires — useful for enabling printer mode only during working hours.
+
+---
+
 ## Serial Console
 
 BambuLab can also be configured from the [[Serial Console]] or the CON tab:

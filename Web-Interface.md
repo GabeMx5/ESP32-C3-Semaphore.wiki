@@ -32,7 +32,7 @@ Schedule automatic actions with a weekly repeating schedule:
 - Up to **50 timers**
 - Day selection (Monday–Sunday, multiple days)
 - Time (HH:MM:SS)
-- Action: `all_off`, `led0/1/2` (with color), `cycle`, `party`, `rainbow`, `random_yes_no`, `morse` (with text), `guess` (with target LED), `weather_color`
+- Action: `all_off`, `led0/1/2` (with color), `cycle`, `party`, `rainbow`, `random_yes_no`, `morse` (with text), `guess` (with target LED), `weather_color`, `bambu_mode_on`, `bambu_mode_off`
 - **Duration** in seconds — when elapsed the effect stops automatically (0 = no limit)
 
 Timers are executed based on NTP time. Configure timezone in the WIFI tab.
@@ -72,7 +72,7 @@ The bottom of the MQTT tab also contains the BambuLab printer configuration (IP,
 
 ## INFO Tab
 
-System diagnostics: IP, SSID, RSSI, free heap, uptime, MQTT status, MAC address, CPU frequency, chip model, Wi-Fi channel.
+System diagnostics: IP, SSID, RSSI, free heap, uptime, MQTT status, MAC address, CPU frequency, chip model, Wi-Fi channel. When BambuLab mode is active and the printer is idle or finished, a **Bambu idle** row shows how long the printer has been in that state (same format as Uptime).
 
 ### Weather
 
