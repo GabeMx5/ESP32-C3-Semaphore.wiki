@@ -65,6 +65,8 @@ Select a printer state from the dropdown (`Unknown`, `Idle`, `Preparing`, `Print
 - **Save** button — applies the configuration immediately without a reboot
 - **Status indicator** — shows current connection state in real time
 
+The firmware pushes connection state changes and the idle time counter only to clients currently viewing the BAMBU or INFO tab. Infrequent event-driven messages (state changes, printer mode toggle) are broadcast to all clients.
+
 See [[BambuLab]] for full details.
 
 ---
@@ -97,6 +99,10 @@ Real-time connection status indicator. See [[MQTT and Home Assistant]] for detai
 ## INFO Tab
 
 System diagnostics: IP, SSID, RSSI, free heap, uptime, MQTT status, MAC address, CPU frequency, chip model, Wi-Fi channel.
+
+Data is split into two categories:
+- **Static** (version, IP, MAC, weather/AQ) — sent once when the WebSocket connects and again whenever weather or air quality data refreshes
+- **Dynamic** (RSSI, heap, uptime, MQTT and BambuLab connection states) — server-pushed every second, but only while the INFO or SETTINGS tab is open; no client-side polling
 
 When BambuLab is configured, two additional rows appear:
 
@@ -146,5 +152,7 @@ A browser-based serial console, similar to Tasmota's web console.
 - **Input field** — type any command supported by the [[Serial Console]] and press **Send** or **Enter**
 - **Command history** — use the Up/Down arrow keys to navigate previously sent commands; history is persisted in IndexedDB and survives page reloads
 - Commands you send are shown in blue; device output is shown in green
+
+Console output is streamed only while this tab is open — the firmware tracks which clients are viewing the console and stops buffering output to clients that have navigated away, saving bandwidth and heap.
 
 All commands available over USB serial are equally available here. The web console is especially useful when the device is mounted and USB access is inconvenient.
