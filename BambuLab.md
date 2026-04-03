@@ -59,8 +59,8 @@ When BambuLab is connected, the **FX tab** shows a **BambuLab mode** section at 
 
 Enabled only while the printer is connected. When turned ON:
 
-- Overrides all other effects (Cycle, Party, Rainbow, manual LED commands)
-- Maps the printer state to the LEDs in real time:
+- Stops any active Cycle, Party, or Rainbow effect
+- Overrides all other effects — maps the printer state to the LEDs in real time:
 
 | Printer state | LED | Color |
 |---|---|---|
@@ -90,7 +90,6 @@ BambuLab mode can be scheduled via the **TIMER tab**:
 | Action | Description |
 |---|---|
 | `Printer Mode ON` | Enables BambuLab mode at the scheduled time |
-| `Printer Mode OFF` | Disables BambuLab mode at the scheduled time |
 
 `Printer Mode ON` with a **duration** automatically turns the mode off when the duration expires — useful for enabling printer mode only during working hours.
 

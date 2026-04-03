@@ -32,7 +32,7 @@ Schedule automatic actions with a weekly repeating schedule:
 - Up to **50 timers**
 - Day selection (Monday–Sunday, multiple days)
 - Time (HH:MM:SS)
-- Action: `all_off`, `led0/1/2` (with color), `cycle`, `party`, `rainbow`, `random_yes_no`, `morse` (with text), `guess` (with target LED), `weather_color`, `bambu_mode_on`, `bambu_mode_off`
+- Action: `all_off`, `led0/1/2` (with color), `cycle`, `party`, `rainbow`, `random_yes_no`, `morse` (with text), `guess` (with target LED), `weather_color`, `bambu_mode_on`
 - **Duration** in seconds — when elapsed the effect stops automatically (0 = no limit)
 
 Timers are executed based on NTP time. Configure timezone in the WIFI tab.
