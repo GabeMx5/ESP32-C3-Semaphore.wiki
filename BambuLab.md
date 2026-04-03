@@ -6,13 +6,13 @@ The device can connect to a **BambuLab printer** on the local network via MQTT T
 
 ## How It Works
 
-The device connects to the printer's built-in MQTT broker on port **8883** using TLS (certificate not verified). On connection it sends a `pushall` request to get the current state immediately, then listens for periodic status reports. The printer publishes its `gcode_state` field every few seconds.
+The device connects to the printer's built-in MQTT broker on port **8883** using TLS (certificate not verified). After connecting it subscribes to the printer's status topic and waits for the printer to publish its state — the printer sends periodic state updates autonomously within seconds of a new subscriber connecting, so no explicit state request is needed. The printer publishes its `gcode_state` field every few seconds.
 
 ---
 
 ## Configuration
 
-Open the **MQTT tab** in the web interface. At the bottom of the page you will find the **BambuLab** section:
+Open the **BAMBU tab** in the web interface. In the **Connection** section you will find the following fields:
 
 | Field | Description |
 |---|---|
@@ -21,7 +21,15 @@ Open the **MQTT tab** in the web interface. At the bottom of the page you will f
 | **Serial Number** | Printer serial number (visible on the printer display or the BambuStudio app) |
 | **Access Code** | 8-character LAN access code (Settings → Network → LAN access code on the printer) |
 
-Press **Save BambuLab** to apply. The connection is established immediately without a reboot.
+Press **Save** to apply. The connection is established immediately without a reboot.
+
+### State Colors
+
+In the **State Colors** section of the BAMBU tab, you can customise the LED colors for each printer state.
+
+Select a state from the drop-down. Three rows appear — **LED Top**, **LED Middle**, **LED Bottom** — each with a colored dot. Click a dot to open the color picker and change the color. Changes are applied and saved immediately.
+
+The default mapping matches the hardcoded behavior: Idle/Finished → bottom green, Printing → middle orange, all other active states → top red, Unknown/Offline → all off.
 
 The connection status and current printer state are shown below the form:
 
@@ -51,9 +59,9 @@ Credentials are stored in `/bambu.json` on the device (excluded from version con
 
 ---
 
-## Printer Mode (FX Tab)
+## Printer Mode (BAMBU Tab)
 
-When BambuLab is connected, the **FX tab** shows a **BambuLab mode** section at the bottom.
+When BambuLab is connected, the **BAMBU tab** shows a **Bambulab Mode** section at the top.
 
 ### Printer mode toggle
 

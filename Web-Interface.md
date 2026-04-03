@@ -4,7 +4,11 @@ Accessible at `http://<ip>` or `http://semaphore.local`. Works as a Progressive 
 
 ---
 
-## LED Tab
+Tab buttons are icon-only (no text labels); each button has a tooltip accessible via hover.
+
+---
+
+## HOME Tab
 
 Direct control of the three LEDs:
 
@@ -35,13 +39,41 @@ Schedule automatic actions with a weekly repeating schedule:
 - Action: `all_off`, `led0/1/2` (with color), `cycle`, `party`, `rainbow`, `random_yes_no`, `morse` (with text), `guess` (with target LED), `weather_color`, `bambu_mode_on`
 - **Duration** in seconds — when elapsed the effect stops automatically (0 = no limit)
 
-Timers are executed based on NTP time. Configure timezone in the WIFI tab.
+Timers are executed based on NTP time. Configure timezone in the SETTINGS tab.
 
 ---
 
-## WIFI Tab
+## BAMBU Tab
 
-Network configuration:
+Dedicated tab for BambuLab printer integration, split into three sections.
+
+### Bambulab Mode
+
+- **Active** toggle — enabled only when the printer is connected. When turned ON, Printer mode overrides all other effects and maps the printer state to the LEDs in real time.
+- **Idle off (min)** — number of minutes after which all LEDs are turned off when the printer has been Idle or Finished for that duration (0 = disabled). LEDs come back automatically when the printer enters a new state.
+
+### State Colors
+
+Select a printer state from the dropdown (`Unknown`, `Idle`, `Preparing`, `Printing`, `Paused`, `Finished`, `Failed`, `Init`, `Slicing`, `Offline`). Three colored dots appear — **LED Top**, **LED Middle**, **LED Bottom**. Click a dot to open the color picker and change the color for that state. Changes are applied and saved immediately.
+
+### Connection
+
+- **Enable BambuLab** — master toggle
+- **Printer IP** — local IP address of the printer
+- **Serial Number** — visible on the printer display or in BambuStudio
+- **Access Code** — 8-character LAN access code (password field with show/hide toggle)
+- **Save** button — applies the configuration immediately without a reboot
+- **Status indicator** — shows current connection state in real time
+
+See [[BambuLab]] for full details.
+
+---
+
+## SETTINGS Tab
+
+Combines WiFi and MQTT configuration in a single tab, separated by a divider.
+
+### WiFi section
 
 - Device name (mDNS hostname, default `semaphore`)
 - NTP server and timezone
@@ -50,11 +82,7 @@ Network configuration:
 
 Saving restarts the device to apply changes.
 
----
-
-## MQTT Tab
-
-Configure the MQTT broker connection:
+### MQTT section
 
 - Broker address and port
 - Username and password
@@ -63,10 +91,6 @@ Configure the MQTT broker connection:
 - Enable / disable toggle
 
 Real-time connection status indicator. See [[MQTT and Home Assistant]] for details.
-
-### BambuLab section
-
-The bottom of the MQTT tab also contains the BambuLab printer configuration (IP, serial number, access code, enable toggle) and a real-time status indicator. See [[BambuLab]] for full details.
 
 ---
 

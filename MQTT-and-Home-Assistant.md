@@ -2,7 +2,7 @@
 
 ## Configuration
 
-Configure the broker in the **MQTT tab** of the web interface:
+Configure the broker in the **SETTINGS tab** of the web interface (MQTT section):
 
 | Field | Default | Description |
 |---|---|---|

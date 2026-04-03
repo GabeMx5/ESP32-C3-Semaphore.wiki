@@ -34,7 +34,7 @@ If no credentials are entered within **60 seconds**, the wizard times out and th
 | IP | `192.168.4.1` |
 | Timeout | 3 minutes, then auto-restart |
 
-Connect to the `Semaphore` network and open `http://192.168.4.1` to configure Wi-Fi from the **WIFI tab** of the web interface. Once credentials are saved the device reboots and connects normally.
+Connect to the `Semaphore` network and open `http://192.168.4.1` to configure Wi-Fi from the **SETTINGS tab** of the web interface. Once credentials are saved the device reboots and connects normally.
 
 ---
 
