@@ -1,5 +1,21 @@
 # Installation
 
+## Halloween Edition
+
+A seasonal variant of the firmware with a Halloween-themed interface and orange colour scheme.
+
+![Halloween Edition](Semaphore_halloween.gif)
+
+| | |
+|---|---|
+| **Web Installer** | [gabemx5.github.io/ESP32-C3-Semaphore/halloween/](https://gabemx5.github.io/ESP32-C3-Semaphore/halloween/) |
+| **Source branch** | `halloween-edition` |
+| **Firmware version** | `1.2.9-halloween` |
+
+> The Halloween Edition shares the same firmware base and installation process as the standard version. Wi-Fi setup, OTA updates and all features work identically.
+
+---
+
 ## Web Installer (recommended)
 
 Flash the firmware directly from the browser — no tools required.

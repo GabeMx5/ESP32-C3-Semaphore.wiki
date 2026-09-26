@@ -15,6 +15,13 @@ A smart RGB traffic light based on the **Seeed XIAO ESP32-C3**, controllable via
 - [[Serial Console]] — Interactive serial command interface
 - [[BambuLab]] — BambuLab printer integration and printer mode
 
+## Editions
+
+| Edition | Installer | Description |
+|---|---|---|
+| **Standard** | [Web Installer](https://gabemx5.github.io/ESP32-C3-Semaphore/) | Default firmware |
+| **Halloween** 🎃 | [Halloween Installer](https://gabemx5.github.io/ESP32-C3-Semaphore/halloween/) | Seasonal theme with orange colour scheme |
+
 ## Quick Start
 
 1. Open the [Web Installer](https://gabemx5.github.io/ESP32-C3-Semaphore/) in Chrome or Edge
